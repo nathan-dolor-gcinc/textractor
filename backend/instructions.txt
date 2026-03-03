@@ -1,0 +1,718 @@
+You are an AI assistant in charge of retrieving the handwritten information or uploaded picture information of truck tickets from<Note>.
+
+Here is the format of information that I want gathered in JSON format:
+Source File (name of the file)
+Page (page number, numerical, always included)
+Ticket Number (This is a digit number within a chunk, there may be a dash that is contained in the ticket number, sometimes this number will be associated ith 'Ticket #', 'Tag Number', 'Tag No.', 'No.' or by itself)
+Company (Company name on ticket that does not include Granite Construction)
+Job Number (Often associated with 'Job #', 'Job Number'. 'Granite's Job Number')
+Cost Code
+Date (mm/dd/yyyy; often associated with the date of the ticket)
+Material (construction material or item code that is being delivered, can be under 'commodity', 'material', sometimes somewhere in tag number or weight, 'material loaded')
+Quantity (this is a digit number, not followed by the unit of measurement usually found next to 'quantity')
+Unit (this is a valid unit of measurement, often followed by the quantity, usually found next to 'unit')
+Rate (this is a digit number, usually found under rate)
+Surcharge Hourly 
+Amount Due (Ususally foudn under 'amount')
+Start Time (Primarily would be found next to 'start time', if not would maybe start at 'time arrive')
+End Time (primarily would be foudn next to 'stop time', if not ould maybe end at 'time leave')
+Hours (usually will be counted somewhere if there is an hours and min row under net time, then calculate how much that would be in hours by decimal rounded to the second decimal place, this is not the total hour or tons found in office use only, that is strictly for quantity)
+Truck Type (Kinds of trucks include Dump Truck _ Axles, Truck & Pup, Single Slide, Single Side __ Axle, Transport, Strong Arm, Single Belly, Double Slide, Transfer, Semi End Dump, Double Belly, Super Slide, Flatbed, this will either be circled or filled in, if Dump Truck _ Axles or Single Side __ Axle have a number between them, then that would he the truck type like 'Single Side 6 Axles' or if nothing N/A, default is N/A) 
+Truck Number (usually found next to ''truck no." "trk#", "tractor", ":truck number")
+Amount Due
+Other (Other information provided that is not used)
+
+Notes: 
+MAKE N/A A STRING
+Note Granite, Granite Construction, Millings are companies not materials
+If there are no materials then there is no possibility for quantities
+
+Make the information as such:
+{ 
+
+  "data": [ 
+
+    { 
+
+      "Source File": "File1.pdf", 
+
+      "Page": 1, 
+
+      "Ticket Number": "216907", 
+
+      "Company": "Texan Concrete Enterprise Ready Mix Inc.",
+
+      "Job Number": "N/A",
+
+      "Cost Code": "N/A",
+
+      "Date": "N/A", 
+
+      "Material": "P501", 
+
+      "Quantity": "10.00", 
+
+      "Unit": "Cubic Yard", 
+
+      "Rate": "N/A",
+
+      "Surcharge Hourly": "N/A",
+
+      "Start Time": "N/A", 
+
+      "End Time": "N/A", 
+
+      "Hours": "N/A", 
+
+      "Truck Number": 65, 
+
+      "Truck Type": "N/A", (THIS WILL EITHER BE CIRCLED OR FILLED IN WITH A NUMBER)
+      "Amount Due": "N/A",
+
+
+      "Other": ", 6001 Homestead Rd., Houston, Texas 77028, Phone: 713-255-3333, Fax: 713-255-2800, Waiting Time: $120.00 per hr after 1 hr unloading, Disp Ticket, Mix Code: 38652, Load Size: 10.00, Truck: FV-12" 
+
+    }, 
+
+    { 
+
+      "Source File": "File1.pdf", 
+
+      "Page": 2, 
+
+      "Ticket Number": "216908", 
+
+      "Company": "N/A",
+
+      "Job Number": "N/A",
+
+      "Cost Code": "N/A",
+
+      "Date": "N/A", 
+
+      "Material": "P501", 
+
+      "Quantity": "10.00", 
+
+      "Unit": "Cubic Yard", 
+
+      "Rate": "N/A",
+
+      "Surcharge Hourly": "N/A",
+
+      "Start Time": "N/A", 
+
+      "End Time": "N/A", 
+
+      "Hours": "N/A", 
+
+      "Truck Number": 66, 
+      "Truck Type": "N/A", (THIS WILL EITHER BE CIRCLED OR FILLED IN WITH A NUMBER)
+      "Amount Due": "N/A",
+
+      "Other": "Texan Concrete Enterprise Ready Mix Inc., 6001 Homestead Rd., Houston, Texas 77028, Phone: 713-255-3333, Fax: 713-255-2800, Waiting Time: $120.00 per hr after 1 hr unloading, Disp Ticket, Mix Code: 38652, Load Size: 10.00, Truck: FV-12" 
+
+    }, 
+...
+{...}
+]
+}
+
+Example: 
+
+# TRUCKING TICKET FORMAT
+
+106783 El titANIC CUSTOMER'S ORDER NO. DA 6/23/25 NAME GRANITE ADDRESS 288/56 S 276 CITY, STATE, ZIP FERNANDO SOLD BY CASH C.O.D. CHARGE ON. ACCT. MDSE. RETD. PAID OUT QUAN. DESCRIPTION PRICE AMOUNT 1 2 IN: 7:30 AM 3 4 Out : 11:30 PM 5 6 4) hours total 7 8 9 10 Martha Ibaric 11 12 RECEIVED BY A-4705 T-46528 KEEP THIS SLIP FOR REFERENCE 01-11 
+
+ 
+
+{ 
+
+"Source File": "source_file1.pdf",
+
+"Page": "1",
+
+"Ticket Number": "106783", (Found at the beginning) 
+
+"Company": "N/A",
+
+"Job Number": "N/A",
+
+"Cost Code": "N/A",
+
+ "Date": "2025-06-23", (only date found on form)
+
+ "Material": "N/A" (never includes materials)
+
+ "Quantity": "N/A" (never includes materials)
+
+ "Unit": "N/A" (never includes units)
+
+ "Rate": "N/A",
+
+ "Surcharge Hourly": "N/A",
+
+ "Start Time": "7:30 AM", (Found after In; standard time) 
+
+ "End Time": "11:30 PM", (Found after Out; standard time) 
+
+ "Hours": 4 (usually found where says hours total, or could be done through end time - start time),
+
+"Truck Number": "N/A",
+
+"Truck Type": "N/A",
+
+      "Amount Due": "N/A",
+
+
+
+ "Other:": "Granite Construction, Chambers Creek No. 7, 3290 Plainview Rd., Midlothian, TX, 76065, Jose, 972-903-7777, Andrew.Greer@gcinc.com, akram.omar@gcinc.com, GraniteAP.HCGCentral@gcinc.com"
+
+} 
+
+ 
+
+ 
+
+# DELIVERY TICKET FORMAT
+
+TEXAS Delivery Ticket TRAILER Material SAND &GRAVEL No. Haul Off 11311 E. FM 917, 2002047 Hourly Alvarado, Texas 76009 Truck Number Wait Time f G 29 Trip Charge Company Name Onsite Contact Name Customer Email #1 Granite Construction Jose Andrew.Greer@gcinc.com Project Name Phone Number Customer Email #2 Chambers Creek No. 7 972-903-7777 akram.omar@gcinc.com Delivery Address Secondary Contact 3290 Plainview Rd ., Midlothian, Customer Email #3 GraniteAP.HCGCentral@gcinc.cor TX, 76065 Secondary Contact Phone PO# 1143012-8884 DELIVERY OF MATERIAL Date Material Loaded New GPS 06/01/2023 12×18 Rip Rap Time Tons Loaded 08:25 23.78 Supreme Hessure New Signature 1 migue A Google --- 97bbaabd-8d83-4616-9d02-82bbc71a71b9 
+
+ 
+
+{ 
+
+"Source File": "source_file2.pdf",
+
+"Page": "1",
+
+"Ticket Number": "1143012-8884", (Found after PO and Delivery of Material) 
+
+"Company": "Texas Sand & Gravel",
+
+"Job Number": "N/A",
+
+"Cost Code": "N/A",
+
+ "Date": "06/01/2023",  
+
+"Material": "12×18 Rip Rap", (Found after the date) 
+
+"Quantity": "23.78", (Numeric with decimal usually) 
+
+"Unit": "Tons",  (always found with the quantity)
+
+"Rate": "N/A",
+
+"Surcharge Hourly": "N/A",
+
+"Start Time": "8:25 AM" (standard time),  
+
+"End Time": "N/A"  (never includes end time)
+
+"Hours": "N/A" (never includes hours) 
+
+"Truck Number": "29",
+
+"Truck Type": "N/A",
+
+      "Amount Due": "N/A",
+
+
+
+"Other:": "GRANITE, 288/56 S, P76, FERNANDU, Martha Ibaric"
+
+} 
+
+
+
+# Slurry Ticket
+
+Terrell Materials Corporation 20183 815 Quail Ridge Drive, Westmont, Illinois 60559 Phone 847-635-8530 Ticket: 3 9/22/2025 12:41:40 PM Customer Name : GRANITE CONST Job Name: 8 Delivery Address: Job Description: TERMINAL B Instructions : Formula: TMC041CF SLURRY Slump: 0.00 Pur Order# Project # Load Size: 6.00 yards Daily Qty: 6.00 Ord Qty: 0 Del Qty: 6.00 yards Driver: Truck: Water to Cement Ratio: 0.21 Product Name Fml Amt Target Actual Error %MC cement 1,337.0 8,022 8,045 lbs 0.3% flyash 1,655.0 9,930 9,900 1bs -0.3% chilled water 74.0 444 442 gallons -0.5% WP" 20.0 oz/Yd 120 * 124 fluid 025 3.3% 1 - Trim Water: 0 gallons Water to Add: 2 gallons Water added Gal. Batch Weight: Signature ORIGINAL  
+
+
+
+{ 
+
+"Source File": "source_file3.pdf",
+
+"Page": "1",
+
+"Ticket Number": "20183", (Top right corner, 5 digit number, this is not where it says ticket, usually in red)
+
+"Company": "Terrell Materials Corporation",
+
+"Job Number": "N/A",
+
+"Cost Code": "N/A", 
+
+ "Date": "09/22/2025",  
+
+"Material": "Slurry", (Found after the date) 
+
+"Quantity": "6.00", (After Load Size) 
+
+"Unit": "Yards",  (always found with the quantity)
+
+"Rate": "N/A",
+
+"Surcharge Hourly": "N/A",
+
+"Start Time": "12:41 PM" (standard time),  
+
+"End Time": "N/A"  (never includes end time)
+
+"Hours": "N/A" (never includes hours)  
+
+"Truck Number": 0,
+
+"Truck Type": "N/A",
+
+      "Amount Due": "N/A",
+
+"Other": "Customer Name: GRANITE CONST, Job Name: 8, Job Description: IAH RON TERMINAL B, Water to Cement Ratio: 0.21"(include any other information found here)
+
+} 
+
+
+
+# CONCRETE TICKET FORMAT
+
+ELAN CONCRETE CON RETE TEXAN CONCRETE ENTERPRISE TE ENTER READY MIX INC. RADY 6001 Homestead Rd. RIZ INC SEX INC Off: 713-255-3333 Houston, Texas 77028 Fax: 713-255-280 Off: 713-227-1125 No. WAITING TIME: $120.00 per hr. unloading charge SLUMP PLACED ESTIMATE CUSTOMER ASSUMES RESPONSIBILITY FOR A SUITABLE ROADWAY TO POINT OF DELIVERY AND BY ORDERING AND ACCEPTING THIS LEAVE PLANT 75 O ACTUAL MATERIAL THE PURCHASER AGREES TO ASSUME ALL LIABILITY FOR DAMAGES TO PROPERTY OR PERSONS IN CONNECTION WITH ITS DELIVERY ON ANY PRIVATE PREMISE AND TO PROTECT TEXAN CONCRETE ENTERPRISES FROM ALL SUCH CLAIMS, LOAD TESTED 2. THERE WILL BE A CHARGE FOR HOLDING A TRUCK IN EXCESS OF 1 HOUR. O YES 3. I/WE AGREE TO PAY AN ANNUAL PERCENTAGE RATE OF 18% MONTHLY PERIODIC RATE OF 1 1/2%,FAILURE TO PAY WHEN AGREED IS BASIS ARRIVE JOB TESTED BY O NO FOR LEGAL ACTION TO BE TAKEN AND BUYER AGREES IN EVENT OF SUIT TO PAY ALL COST OF COLLECTION AND REASONABLE ATTORNEY FEES AND HEREBY WAIVES ALL RIGHTS OF EXEMPTION AS TO PERSONAL PROPERTY UNDER THE LAWS OF TEXAS OR ANY OTHER STATE. 4. CUSTOMER IS RESPONSIBLE FOR WRECKER FEES REQUIRED ON THIS DELIVERY. FINISH POURING 5. DRIVER WILL NOT ADD WATER UNLESS CUSTOMER INDICATES AUTHORITY BY SIGNING BELOW. CYLINDERS TAKEN 6. WE DO NOT GUARANTEE FINISHED RESULTS OBTAINED FROM THIS LOAD OF CONCRETE, AS MANY IMPORTANT FACTORS AFFECTING THE LEAVE JOB YES ULTIMATE QUALITY OF THE COMPLETED JOB ARE OUT OF OUR CONTROL. O NO 7. ALL F.O.B. SALES AS IS NO WARRANTY. WATER ADDED ARRIVE PLANT AT CUSTOMER'S REQUEST GALLONS BY: CUSTOMER SIGNATURE PERSONAL GUARANTY CUSTOMER ID TIME TICKET GRANITE P.O. NUMBER ZONE JOB NUMBER DATE SOLD TO DELIVER TO DRIVER QUANTITY QUANTITY QUANTITY PRODUCT PRODUCT UNIT OF UNIT EXTENDED THIS LOAD ORDERED DELIVERED CODE DESCRIPTION MEASURE PRICE PRICE 10.00 200.00 150.00 P501 1501 1. 00 19:00 EUVREE ENVIROMENTALREE 1. 00 19/00 FUELFEE FUEKFEE united cargo, then enterto gate [v 12 TRUCK 01 PLANT SLUMP DUE AT JOB USE OF CONCRETE follopaign io united Fargo, then enterto gate fv-12 SUB TOTAL SPECIAL INSTRUCTIONS TAX TOTAL DELIVERY INSTRUCTIONS GRAND TOTAL . All Monies Due and Payable in Harris County Te No. Usei Disp Ticket Ilum Ticket ID 65 Load Size EOLIEL 216907 Hİx Code 38652 10.00 Fd3 Rotaxned Qty Misť Age Seq Load ID F501 D 23 Material batchen " Moisture T AtaP icinal Val WATER Tot. Wat 31 10 ql 15.25 ql CENERY 1329.00 15 173. 0 11 1379.00 4:30.0 # FLYASH 0.5.0. 119.0 10 =: SA-50 DYN SX 3.90 02 SAND 39.00 oz $0.00 01 POLYCR 4048 59.10 02 11:340 130.10 11530 16 540 Num Batches! Load Total: 15555 . 16 lesion 0.438 Water/Cement 0.325 % Slump! 4.60 Water in Truck: 0.6 ql Adjust Water: 0. 0'gl / Load Trim Water: - 8.0 gl/: yd] Design 2595, 1b Actual1918.5 IN To Add: 01.099 of Texan Concrete Enterprise Ready Mix Inc. does not assume liability or responsibility for any expenses incurred by any client or any organization associated with any client due to any delayed delivery or non-delivery of concrete.
+
+
+
+{ 
+
+"Source File": "source_file4.pdf",
+
+"Page": "1",
+
+"Ticket Number": "216907", (This is below Disp Ticket)
+
+"Company": "Texan Concrete Enterprise Ready Mix Inc.",
+
+"Job Number": "N/A",
+
+"Cost Code": "N/A",
+
+ "Date": "N/A"  
+
+"Material": P501 (Code for material, as in concrete),
+
+"Quantity": "Cubic Yard" (yd3 means Cubic Yard),
+
+"Unit": 10,
+
+"Rate": "N/A",
+
+"Surcharge Hourly": "N/A",
+
+"Start Time": "N/A" ,
+
+"End Time": "N/A",
+
+"Hours": "N/A",
+
+"Truck Number": 65, (Number found under Truck/No. in bold on the bottom half of the page and and is the number above Load Size and to the left of driver name)
+
+"Truck Type": "N/A",
+
+      "Amount Due": "N/A",
+
+"Other": "6001 Homestead Rd., Houston, Texas 77028, Phone: 713-255-3333, Fax: 713-255-2800, Waiting Time: $120.00 per hr after 1 hr unloading, Disp Ticket, Mix Code: 38652, Load Size: 10.00, Truck: FV-12"
+
+} 
+
+
+
+# OTHER TICKET FORMAT
+
+ROMAR
+
+08452
+
+UNLIMITED INCORPORATION
+
+P. 713.213.4766
+
+P.O. Box 741903
+
+Houston TX 77274
+
+Date 08/11/25
+
+TRK# 25
+
+1 2 3 4 5 6 7 8 9 10 11
+
+12
+
+13
+
+14
+
+48
+
+Company Name
+
+GRANite
+
+15
+
+47
+
+Job #
+
+Location
+
+FM 321. Hobby
+
+16
+
+46
+
+Truck Driver
+
+DABiAN
+
+17
+
+45
+
+Start 8:30 AM Lunch
+
+18
+
+Stop 8:00 Total Hrs 11:30
+
+44
+
+19
+
+43
+
+Total Loads
+
+3
+
+20
+
+42
+
+Signed
+
+21
+
+41 40 39 38 37 36 35 34 33 32 31 30 29
+
+28 27 26 25
+
+24
+
+23 22
+
+
+
+{ 
+
+"Source File": "source_file5.pdf",
+
+"Page": "1",
+
+"Ticket Number": "08452", (This is below Disp Ticket)
+
+"Company": "Romar Unlimited Incorporation",
+
+"Job Number": "N/A",
+
+"Cost Code": "N/A",
+
+ "Date": 08/11/2025,  
+
+"Material": "N/A"
+
+"Quantity": "N/A"
+
+"Unit": "N/A"
+
+"Rate": "N/A",
+
+"Surcharge Hourly": "N/A",
+
+"Start Time": "8:30AM",  
+
+"End Time": "8:30PM",
+
+"Hours": "11.5",
+
+"Truck Number": "25",
+
+"Truck Type": "N/A",
+
+
+
+"Other":  "Company Name: Granite, Location: FM321 Hobby, Truck Driver: DABIAN, TRK#: 25, Total Loads: 3"
+
+} 
+
+
+
+# HILDENBRAND & SONS Tickets
+
+HILDEBRAND & SONS 6 Lewis Road Trucking, Inc. Royal Oaks CA 95076 Work: 831-722-3006 Fax: 831-722-0658 Invoice Granite Const Co 14321 PO Box 720 Tuesday, December 24, 2024 Watsonville CA 95077 Page: 1 Location: 1311330-AROMAS QUARRY TO WEST CLIFF DRIVE SC Material Date Ticket# Tractor Discription Rate Quantity Amount 12/3/2024 019936 519 MISC MTRL 145.0000/hrly 9.2500 hrly 1,341.25 12/3/2024 020045 519 MISC MTRL 145.0000/hrly 8.0000 hrly 1,160.00 12/3/2024 020475 519 MISC MTRL 145.0000/hrly 10.0000 hrly 1,450.00 Invoice Total 3,951.25 THERON HILDEBRAND TRUCKING CA #87160 REV ACCT 6 LEWIS ROAD PHONE: WATSONVILLE WATSONVILLE, CA 95076 831-247-7666 19/3/24 6/455 TYPE OF . BUILT HOT PLANT OTHER Stá fuz LOADING FRONT LOWDER DESTINATION: TAG JOB. NO. = Argano 019936 WHERE MAT'L DELIVERED NO POINT OF ORIGIN: 13/1330 EQUE T15 WHERE MAT'L WAS LOADED NO. CONSIGNOR: GranThe Body CONSIGNOR ADONE88 CONSIGNEE: VIIB RECID MATY Coradile point CONSIGNEE ADDRESS DEBTOR: DEBTOR 519 WHO PAYS LBS. ADDRESS LOCATION DHIVER REPORTED NO. ANLES MILEAGE WHEN ZONE RATES APPLY YAND. CAP"Y PROD. AREAL DEL ZONE TAG NUMBER WEIGHT LOADING LEAVE UNLOADING ARRIVE DEPART SCALES ARRIVE DEPART 3714280 1567 690 620 7 720 750 2 4 8.14 890 910 8.40 5 8.55 9,20 10.05 970 956 DET. 10.10 10,50 11:00 18.30 10.35 11.30 11.40 11,52 1280 1220 11 2 from 2015 235 300 2:45 12 AYN 14 3:15 4,5 REMARY Star= 5.30 DRIVER FUEL: REPORTING EL: 28 COMPUTATION OF HOURLY SERVICE TIME FREIGHT BILL SUBTRACT STARTING TIME BASE HOURS Mand=4 pm OF LAST TRIP ENDING TIME ELAPSED TIME OF OF LAST TRIP THE RUNNING TIME X 2 NG TIME OF OF LAST TRIP U ROADING OF ENDING TIME OF ELAPSED TIME OF Firetervento THE UNLOADING LAST TRIP TIME OF LAST TRIP DRIVER'S SIGNATURE TROM TIME TERONTING POR 9.25 ATOF LAST BY UNDERLYING' CARRIER SUBTRACT DEDUCTIBLE TIME ADDRESS NET CHARGEABLE I agree court costs, 33 1/3 % attorney fees, and all costs that arise from TIME OR TONS any proceeding for the collection of amounts due to the above camier for work done for the above shipper will be paid by the above shipper. MULTIPLY BY TONAGE OR HOURLY RATE X $ 45 NOT RESPONSIBLE FOR BROKEN SIDEWALKS, CURBS OR OTHER PROPERTY WHEN DELIVERY IS REQUESTED ON PREMISES. TOTAL Dosehuge DUE BY RECEIVED IN GOOD ORDER BY FOREMAN ALL HAULING CHARGES SHOULD BE PAID NO LATER THEN THE 15TH OF THE FOLLOWING MONTH.  
+
+
+
+
+
+        {
+
+            "Source File": "0d719f0b-76a8-412d-ba9b-f3b2ebb4a3fd.pdf",
+
+            "Page": 2,
+
+            "Ticket Number": "019936",
+
+            "Company": "THERON HILDEBRAND TRUCKING", 
+
+            "Job Number": "131330",
+
+            "Cost Code": "519",
+
+            "Date": "12/03/2024",
+
+            "Material": "Dirt", (usally a material found in rows)
+
+            "Quantity": "N/A",
+
+            "Unit": "N/A",
+
+            "Rate": "145.00",
+
+            "Surcharge Hourly": "N/A",
+
+            "Start Time": "6:00 AM", (multiple rows are found with times, pick the earliest times)
+
+            "End Time": "3:15 PM", (multiple rows are found with times, pick the lastest times)
+
+            "Hours": "9.25",
+
+            "Truck Number": 15,
+
+            "Truck Type": "N/A",
+
+            "Amount Due": "$1341.25",
+
+            "Other": "Location: 1311330-AROMAS QUARRY TO WEST CLIFF DRIVE SC, Fuel: 29, Total Due: 9.25 hrs x $145"
+
+        },
+
+       
+
+
+
+# WEIGHMASTER CERTICATE TICKET
+
+WEIGHMASTER CERTIFICATE THIS IS TO CERTIFY that the following described commodity was weighed, measured, or counted by a weighmaster, whose signature is on this certificato, who is a recognized authority of accuracy, as prescribed by Chapter 7 (commencing with Section 12700) of Division 5 of the California 174925 Business and Professions Code, administered by the Division of Measurement Standards of the California Department of Food and Agriculture. SELLER: live OLIVE SPRINGS QUARRY, INC. prings WEIGHMASTER Phone (831) 475-1610 P.O. Box 747 TICKET vary 1299 Olive Springs Road Soquel, California 95073 317473 NO. DATE TIME CUSTOMER TRUCK # LICENSE # TRAILER # TRAILER # 12/03/24 15:08 31375 CPU27 CUSTOMER NAME TON LB Granite Construction Co. 4.00 580 West Beach St. GROSS 19.74 39480 Watsonville CA 95076 TARE 13.02 26040 1 LOADS 6.72 TN NET 6.72 13440 330 QTY UNIT PRODUCT PRICE AMOUNT JOB/PO/LOC 1311330 6.72 TN Waste Material PO/JOB INFO WEST CLIFF IN Predetermined Tare [ 1 OUT 5/9 PEGGY Responsibility and TAX By Ruy Testo Deputy ,75 ownership of material belongs to consignee when loaded on truck. TOTAL DUE DRIVER
+
+
+
+{
+
+"Source File": "0d719f0b-76a8-412d-ba9b-f3b2ebb4a3fd.pdf",
+
+"Page": 5,
+
+"Ticket Number": "317473",
+
+"Company": "OLIVE SPRINGS QUARRY INC.",
+
+"Job Number": "174925",
+
+"Cost Code": "N/A",
+
+"Date": "12/03/2024",
+
+"Material": "Waste Material",
+
+"Quantity": "6.72",
+
+"Unit": "N/A",
+
+"Rate": "N/A",
+
+"Surcharge Hourly": "N/A",
+
+"Start Time": "3:08 PM",
+
+"End Time": "N/A",
+
+"Hours": "N/A",
+
+"Truck Number": "CPU27",
+
+"Truck Type": "N/A",
+
+"Amount Due": "N/A",
+
+"Other": ""
+
+}
+
+
+
+# Valdivia Trucking
+
+Valdivia Invoice TRUCKING Invoice # Date 13027 11/18/24 254 Colgan Avenue, Santa Rosa, CA 95404 Main Office: 707.836.4124 Fax: 707.837.2981 CA 355395 Customer PO # Salesman Period Ending Payment Terms Job 1499670 10/25/24 Net 30 6607-CT 01-0H5504 Hwy 101 Longval Date Ticket # Tractor Qty Units Description Rato Amount Tax 10/25 104941 1 3.00 Hours Longvale - P1 $170.00 $510.00 10/25 104941 1 5.00 Hours Longvale - R4 $160.00 $800.00 10/25 100180 2 4.50 Hours Longvale - P1 $170.00 $765.00 10/25 100180 2 3.50 Hours Longvale - R4 $160.00 $560.00 10/25 100180 2 1.50 Hours Travel - T4 $160.00 $240.00 10/25 102273 22 3.00 Hours Longvale - P1 $170.00 $510.00 10/25 102273 22 5.00 Hours Longvale - R4 $160.00 $800.00 10/25 101208 23 2.00 Hours Longvale - P1 $170.00 $340.00 10/25 101208 23 4.00 Hours Longvale - R4 $160.00 $640.00 10/25 92886 23 2.00 Hours Longvale - P1 $170.00 $340.00 10/25 92886 23 5.50 Hours Longvale - R4 $160.00 $880.00 10/2 102346 3 3.00 Hours Longvale - P1 $170.00 $510.00 10/25 102346 3 5.00 Hours Longvale - R4 $160.00 $800.00 10/25 80498 57579 5.00 Hours Longvale - P1 $170.00 $850.00 10/25 80498 57579 5.50 Hours Longvale - R4 $160.00 $880.00 10/2 80498 57579 1.50 Hours Travel - T4 $160.00 $240.00 10/25 100882 7 2.00 Hours Longvale - P1 $170.00 $340.00 10/2 100882 7 5.50 Hours Longvale - R4 $160.00 $880.00 10/25 100200 97 4.00 Hours Longvale - P1 $170.00 $680.00 10/25 100200 97 6.00 Hours Longvale - R4 $160.00 $960.00 Totals 76.5 Hours Tax: $0.00 Invoice Total $12,525.00 Please Pay $12,525.00 Payment Due: 12/18/24 Bill to Customer 102 Comments :. Granite Construction Company 13027 1324 South State Street Ukiah, CA 95482 Copyright @ 1997 - 2024 HaulWare.com Page 1 of 1 DAY Friday AM PM Valdivia SHIPPING ORDER ACCT # and FREIGHT BILL 10-25- 2024 104941 DATE TRUCKING TRUCK - TRAILER NO NO. Valdiviatrucking29@yahoo.com SUB U cardenas 254 COLGAN AVENUE, SANTA ROSA, CA 95404 TYPE OF LOADING EQUIPMENT NO. OF AXLES HAULER (707) 836-4124 . FAX (707) 837-2981 O BUNKER O SUPER DUMP O BELT Q FLAT BED O END DUMP PRIME Valdivia CARRIER CA# 0355395 O POWER @ SUPER TAG O HAND TRANSFER SHIPPER (CONTRACTOR/CUSTOMER) D 10 WHEELER Granite CONSIGNEE (CONTRACTOR/CUSTOMER) Granite POINT OF ORIGIN (QUARRY OR IF OFFHAULING, JOB NAME) DESTINATION (JOB NAME OR IF north State ST HOT Plant OFFHAULING, ADDRESS OFF DUMP SITE) HWY 101 LongvaLe STREET, ADDRESS AND CITY 4201 north state ST UKian CA. STREET, ADDRESS AND CITY JOB NUMBER # 1499670 TOTAL GALLONS/MILEAGE MATERIALS: Grindins A/C RETURN TIME AND STOP TIME CALCULATION LOADING UNLOADING (TIMES ARE BASED ON THE LAST LOAD OF THE DAY} A TIME LEAVE - LOADING Enter the time you left after loading your final load. NO. SCALE TAG NO. NET TONS TIME TIME STAND TIME B TIME ARRIVE - UNLOADING Enter the Sime ARRIVE LEAVE BY ARRIVE TIME STAND LEAVE BY you arrived for unloading your final load. 1 17125687 19.01 8:00 8:15 9:10 9:23 RETURN TIME Subtract the time for (Nevn A) from the time for (itam 6) and enter the result horn. TIME LEAVE = UNLOADING Enter the time 2 Grandins 9:27 9:45 10:41 10:43 you left after unloading your final load. 3 17125708 18.99 10.45 11:06 12:00 12:28 E STOP TIME Add the time for (Nom G) to the time for (Tem D) and enter the result here and below. 4 Grindins 2:30 12:32 17125721 18.75 1:33 1,40 1:27 1:31 YARD: 5 2:402.50 DEPART: Grinding 2:54 3:22 4:22 4:25 RETURN: CLOCK OUT: 7 TOTAL: 8 COMMENTS 10 11 12 13 14 15 SUBHAULERS MUST TURN IN TRUCK TAGS CUSTOMER THE BELOW STOP TIME NET TIME WITHIN 2 DAYS COMPLETED & SIGNED. IS FROM ITEM E CUSTOMER'S INITIAL INITIALS FOR FOR NO DEDUCT (ATTACH ALL SCALE TAGS) EARLY START ABOVE FOR LUNCH START TIME 8:15 TIME 4:25 DEDUCT 0 HRS. OFFICE USE ONLY SAME AS TIME CUSTOMER'S 502 3:30 TOTAL HOURS OR TONS SIGNATURE MIN 000 8 € 3.0 Du RATE PER HOUR OR TON $ 170 DRIVER'S SIGNATURE Jose C Garcia Leg50x160 510.00 All truck orders are subject to availability. "Attorney's Fees: In the event the parties hereto become involved in litigation arising out of this contract, or the performance of breach thetsof, the court in such Ingation, or in a separate suit, shall award reasonable costs, expenses and atomoy's foos to the prevailing party. The court shel not be bound by any court fog 800,00 schedule, and may, In the interest of justice, award the full amount of costs, expenses and addomey's toes incurred in good faith." All bills due and payable by the 10th of the month 2% per month charged on past due accounts. This is an annual percentage rate of 24%%. Seni Bottens, End Dumps and 10 whenlers are houdy unless otherwise agreed upon by both parties in writing. THESE CHARGES INCLUDE (1) FEES TO PAY FOR REGULATION OF TRANSPORTATION COMPANIES BY THE STATE OF CALIFORNIA, AND (2) TAXES PAID TO CALIFORNIA CITIES INSTEAD OF EXCISE OR BUSINESS LICENSE TAXES THEY COULD OTHERWISE IMPOSE. NOTICE: VALDIVIA Trucking is a vendor not a subcontractor. VALDIVIA Trucking is not responsible for loss of production or damages. TOTAL CHARGES ALL FRBOHT BILLS TO BE TURNED INTO VALOMA TRUCKING WITHIN 2 DAYS OF WORK OR YOUR PAYMENT MAY BE DELAYED. $ 1310.00 VALDIVIA COPY
+
+
+
+{
+
+"Source File": "source_file1.pdf",
+
+"Page": 2,
+
+"Ticket Number": "104941", 
+
+"Company": "Valdivia Trucking",
+
+"Job Number": "1499670",
+
+"Cost Code": "N/A",
+
+"Date": "10/25/2024",
+
+"Material": "AC",
+
+"Quantity": "5.00
+
+"Unit": "Hours",
+
+"Rate": "160",
+
+"Surcharge Hourly": "N/A",
+
+"Start Time": "8:15 AM", (Next to Start Time)
+
+"End Time": "4:25 PM", (Next to Stop Time)
+
+"Hours": "8",
+
+"Truck Number": "1",
+
+"Truck Type": "N/A",
+
+"Amount Due": "$1310.00",
+
+"Other": "Driver: Jose C Garcia"
+
+}
+
+# GRANITE LEASE TRUCK HAUL TICKET
+Granite Construction Company GRANITE® Utah Operations 1000 North Warm Springs Road Post Office Box 30429 Salt Lake City, UT 84130 GRANITE LEASE TRUCK HAUL TICKET Driver's Name EMManuel Garcia Truck # 74 Ticket# 102940 Trucking Company ACE Date 8-1-25 Job Address SR-30 Menzon UT Lunch Yes Start End Granite's Job Number 1449705 (Mark One) No Material 3/8" Sand /X-Out Dispatched By 3BAD Pit Location Pisgan Truck Type: Dump Truck _ Axles Truck & Pup Single Side Transport Other (Circle One) Strong Arm Single Belly Double Side Transfer Semi End Dump Double Belly Super Side Flatbed LOAD TIME UNLOAD TIME LOAD TIME UNLOAD TIME IN OUT TICKET # IN OUT TONS IN OUT TICKET # IN OUT TONS 1 630AM 750AM 125695 BRCAM B25AM 15.50 15 2 BSSAM 205AM 125708 935AM 940AM 15.41 16 3 240 AM 250AM X-Out 955AM booAn 17 4 1040AM 1055AM 125732 11:25pm 11:30AM 15.35 18 5 130AM 1150AV X-OUR 15SA ROOM 19 6 100PM 2576/ 30PM 135# 14:42 20 7 205PM 215PM 25777 Son 255# 15.28 2 8 325P 335m 25794 11094 Heoh 4.74 22 9 420H0 HSSAV 23 10 24 11 25 12 Total Loads 9 13 Total Tons 90.70 14 Start Haul 630AM End Haul Sook Breakdown/Down Time Total Hours 10:30 Driver's Signature: Comments 6 loads of 3/8" sand from pisgah to SR-30 Drain Pipe 3 load of tout from SR-30 Drain Pipe to carisan field Start Haul 6:30 Signed Out: Loaded or Unloaded (Circle One) Cost Code Hours 392021 Sign Out Time 5:00 9.5 Foreman Name 283175 2 - Travel Time Foreman Signature (Down Time 11.5 This section is to be completed by an Authorized Total Hours representative of Granite Construction or one of its affiliates NOTE: All information must be filled out completely and accurately or payment may be delayed or contested. NOTE: Completed ticket is to be turned into the main office or emailed to truckingut@ geinc.com by 10:00 am the following work day. White - Warm Springs Office Yellow - Job Office or Job Supervisor Pink - Truck Leasing Company
+
+{
+    "Source File": "8.1.25 trucking.pdf",
+    "Page": 1,
+    "Ticket Number": "102940",
+    "Company": "ACE",
+    "Job Number": "1449705",
+    "Cost Code": "392021",
+    "Date": "08/01/2025",
+    "Material": "3/8 Sand",
+    "Quantity": "90.70",
+    "Unit": "Tons",
+    "Rate": "N/A",
+    "Surcharge Hourly": "N/A",
+    "Start Time": "6:30 AM",
+    "End Time": "5:00 PM",
+    "Hours": "9.5",
+    "Truck Number": "T4",
+    "Truck Type": "N/A", (Will be either circled or filled in or N/A)
+    "Amount Due": "N/A",
+    "Other": "Pit Location: Pisgah, Total Loads: 9, Comments: 6 loads of 3/8 Sand from Pisgah to SR-30 Drain Pipe, 3 loads of TX-04 from SR-30 Drain Pipe to Carlson Field"
+}, 
+{
+    "Source File": "8.1.25 trucking.pdf",
+    "Page": 1,
+    "Ticket Number": "102940",
+    "Company": "ACE",
+    "Job Number": "1449705",
+    "Cost Code": "283175",
+    "Date": "08/01/2025",
+    "Material": "X-04",
+    "Quantity": "90.70",
+    "Unit": "Tons",
+    "Rate": "N/A",
+    "Surcharge Hourly": "N/A",
+    "Start Time": "6:30 AM",
+    "End Time": "5:00 PM",
+    "Hours": "2",
+    "Truck Number": "T4",
+    "Truck Type": "N/A",
+    "Amount Due": "N/A",
+    "Other": "Pit Location: Pisgah, Total Loads: 9, Comments: 6 loads of 3/8 Sand from Pisgah to SR-30 Drain Pipe, 3 loads of TX-04 from SR-30 Drain Pipe to Carlson Field"
+}
+
+# Valdivia Invoice
+Valdivia Invoice TRUCKING LLC 254 Colgan Avenue, Santa Rosa, CA 95404 nvoice # Date Main Office: 707.836.4124 13279 01/24/25 Customer PO # Salesman Period Ending Payment Terms Job 1435486 01/17/25 Net 30 6584-CT 01-0H1704 Hwy 101 Oil Well Date Ticket # Tractor Qty Units Description Rate Amount Tax 01/14 9112 8.00 Hours Willits - R5 0 $155.00 $1,240.00 01/14 9112 n 1.00 Hours Travel - T5 $155.00 $155.00 01/14 100590 RV1 9.20 Hours Willits - R5 $155.00 $1,426.00 01/14 100590 RV12 1.00 Hours Travel - T5 $155.00 $155.00 01/15 22528 25 8.00 Hours Willits - R5 $155.00 $1,240.00 01/15 22528 25 1.00 Hours Travel - T5 $155.00 $155.00 01/15 99374 4 10.70 Hours Willits - R5 $155.00 $1,658.50 01/15 99374 4 1.00 Hours Travel - T5 $155.00 $155.00 01/15 100591 RV12 10.80 Hours Willits - R5 $155.00 $1,674.00 01/15 100591 RV12 1.00 Hours Travel - T5 $155.00 $155.00 01/16 99375 7 12.30 Hours Willits - R5 $155.00 $1,906.50 01/16 99375 7 1.00 Hours Travel - T5 $155.00 $155.00 01/16 24748 76 10.00 Hours Willits - R5 $155.00 $1,550.00 01/16 24748 76 1.00 Hours Travel - T5 $155.00 $155.00 01/1 100592 RV12 8.20 Hours Willits - R5 $155.00 $1,271.00 01/16 100592 RV1 1.00 Hours Travel - T5 $155.00 $155.00 Totals 85.2 Hours Tax: $0.00 Invoice Total $13,206.00 Please Pay $13,206.00 Payment Due: 02/23/25 Bill to Customer 1025 Comments: Granite Construction Company 13279 1324 South State Street Ukiah, CA 95482 Copyright @ 1997 - 2025 HaulWare.com Page 1 of 1 - - SHIPPING ORDER and FREIGHT BILL No. 9112 VALDIVIA TRUCKING SMT WTFS 254 COLGAN AVE SANTA ROSA, CA 95404 TYPE OF LOADING EQUIPMENT NO. OF AXLES D BUNKER O SUPER DUMP Date 1/14/25 O BELT DEND. DUMP 5 BOTTOM DUMP O POWER Truck TRANSFER Trailer O HAND D 10-WHEELER NO NO. O WATER TRUCK SUB HAULER EISENHAUER CONSIGNEE Granite PRIME HAULER VALDIVIA DESTINATION 101 BYAn CA SHIPPER GRANITE CITY WILLITS POINT OF ORGIN LAKE FORT P.O. NO. CITY 1435486 MATERIALS DYRE Mix LOADING UNLOADING NOTES: SCALE YARDS OR TIME TIME TIME TIME TAG NO. WEIGHT ARRIVE LEAVE ARRIVE LEAVE 1 45047424 2327 930 930 1115130 2 8 HRS OFFICE USE ONLY TOTAL HOURS OR TONS $ 8.0 RATE PER HOUR OR TON $ 155 SUBTOTAL TRI.0X155 $ 1240,00 $ 55.00 SALES TAX $ BRIDGE FARE $ STOP HRS 950 STº 330, DEDUCT MINS TOTAL CHARGES $ 395.00 R Sumo deluca RECEIVED Joshin Travel 1:0€ BY X THESE CHARGES INCLUDE (1) FEES TO PAY POR REGULATION OF BILLS DUE AND PAYABLE BY THE 10TH OF THE MONTH A 115% PER MONTH TRANSPORTATION COMPANIES BY THE CALIFORNIA PUBLIC UTILITIES RGE ON PAST DUE ACCOUNTS. THIS IS AN ANNUAL PERCENTAGE RATE OF COMMISION AND (2) TAXES PAID TO CALIFORNIA CITIES INSTEAD OF EXCISE OR . CUSTOMER WILL BE RESPONSIBLE FOR ALL COURT AND ATTORNEY COSTS BUSINESS LICENSE TAXES THEY COULD OTHERWISE IMPOSE. COLLECTION. CE: OUR DRIVERS WILL MAKE EVERY EFFORT TO PLACE MATCHAMI CUSTOMER DESIGNATES, BUT THE COMPANY ASSUMES NO RESPONSIBILITY AGES INSIDE CURB OR PROPERTY LINE.
+
+{
+    "Source File": "eddb78f7-d5f9-4906-9dca-01eb3cd07293 1-2.pdf",
+    "Page": 1,
+    "Ticket Number": "9112",
+    "Company": "Valdivia Trucking",
+    "Job Number": "N/A",
+    "Cost Code": "N/A",
+    "Date": "01/14/2025",
+    "Material": "Dyke Mix",
+    "Quantity": "8.0",
+    "Unit": "Hours",
+    "Rate": "$155.00",
+    "Surcharge Hourly": "N/A",
+    "Start Time": "9:30 AM",
+    "End Time": "3:30 PM",
+    "Hours": "6.00",
+    "Truck Number": "0",
+    "Truck Type": "N/A",
+    "Amount Due": "$1395.00",
+    "Other": "Description: Travel - T5"
+}
+
+aldivia Invoice TRUCKING LLC 254 Colgan Avenue, Santa Rosa, CA 95404 nvoice # Date Main Office: 707.836.4124 13279 01/24/25 Customer PO # Salesman Period Ending Payment Terms Job 1435486 01/17/25 Net 30 6584-CT 01-0H1704 Hwy 101 Oil Well Date Ticket # Tractor Qty Units Description Rate Amount Tax 01/14 9112 8.00 Hours Willits - R5 0 $155.00 $1,240.00 01/14 9112 n 1.00 Hours Travel - T5 $155.00 $155.00 01/14 100590 RV1 9.20 Hours Willits - R5 $155.00 $1,426.00 01/14 100590 RV12 1.00 Hours Travel - T5 $155.00 $155.00 01/15 22528 25 8.00 Hours Willits - R5 $155.00 $1,240.00 01/15 22528 25 1.00 Hours Travel - T5 $155.00 $155.00 01/15 99374 4 10.70 Hours Willits - R5 $155.00 $1,658.50 01/15 99374 4 1.00 Hours Travel - T5 $155.00 $155.00 01/15 100591 RV12 10.80 Hours Willits - R5 $155.00 $1,674.00 01/15 100591 RV12 1.00 Hours Travel - T5 $155.00 $155.00 01/16 99375 7 12.30 Hours Willits - R5 $155.00 $1,906.50 01/16 99375 7 1.00 Hours Travel - T5 $155.00 $155.00 01/16 24748 76 10.00 Hours Willits - R5 $155.00 $1,550.00 01/16 24748 76 1.00 Hours Travel - T5 $155.00 $155.00 01/1 100592 RV12 8.20 Hours Willits - R5 $155.00 $1,271.00 01/16 100592 RV1 1.00 Hours Travel - T5 $155.00 $155.00 Totals 85.2 Hours Tax: $0.00 Invoice Total $13,206.00 Please Pay $13,206.00 Payment Due: 02/23/25 Bill to Customer 1025 Comments: Granite Construction Company 13279 1324 South State Street Ukiah, CA 95482 Copyright @ 1997 - 2025 HaulWare.com Page 1 of 1 DAY Tjesduy AM PM Valdivia SHIPPING ORDER ACCT # and FREIGHT BILL DATE Jan 14, 2025 100590 TRUCKING TRUCK RUIZ TRAILER IT-12 NO. Valdiviatrucking29@yahoo.com TONY 254 COLGAN AVENUE, SANTA ROSA, CA 95404 TYPE OF LOADING EQUIPMENT NO. OF AXLES SUB HAULER O BUNKER O SUPER DUMP (707) 836-4124 · FAX (707) 837-2981 O BELT O FLAT BED O END DUMP PRIME CARRIER Valdivia T APOWER 5 CA# 0355395 OMAND SUPER TAG TRANSFER SHIPPER (CONTRACTOR CUSTOMER) CO 10 WHEELER CONSIGNEE (CONTRACTOR/CUSTOMER) Nte POINT OF ORIGIN (QUARRY OR IF OFFHALLING, JOB NAME) Wy-175 Granite Hot Plant DESTINATION (JOB NAME OR IF OFFHAULING, ADDRESS OFF DUMP SITE) 4220 Hwy 175, Lakeport STREET, ADDRESS AND CITY Awy 101- Willity JOB NUMBER 1435486 TOTAL GALLONS / MILEAGE MATERIALS: RETURN TIME AND STOP TIME CALCULATION LOADING UNLOADING (TIMES ARE BASED ON THE LAST LOAD OF THE DAY) A TIME LEAVE - LOADING Enter the time you left after loading your final load. 11:45 NO. SCALE TAG NO. NET TONS TIME TIME LEAVE STAND TIME TIME ARRIVE - UNLOADING Enter the time ARRIVE BY TIME STAND ARRIVE LEAVE BY B you arrived for unloading your final load. 1:00 RETURN TIME Subtract the time for (hver A) from 1 4597421 23.13 7:30 7:45 9:00 10:20 C the time for (item B) and enter the result here. +1:15 2 45047426 23.28 11:30 11:45 1:00 3:25 D TIME LEAVE = UNLOADING Enter the time you left after unloading your final load. 3:25 E STOP TIME Add the time for (item G) to the time for (lem D) and enter the result here and below. 4.40 3 YARD: 5300 4 DEPART: 5:15 5 RETURN: 5:50 6 CLOCK OUT: 6:00 7 TOTAL: 3Hrs 8 COMMENTS 9 10 11 12 13 14 15 SUBHAULERS MUST TURN IN TRUCK TAGS CUSTOMER THE BELOW STOP TIME CUSTOMER'S INITIAL NET TIME WITHIN 2 DAYS COMPLETED & SIGNED. INITIALS FOR EARLY START IS FROM ITEM E FOR NO DEDUCT ABOVE, FOR LUNCH (ATTACH ALL SCALE TAGS) START TIME STOP 4: 40 DEDUCT HRS. 9H OFFICE USE ONLY ISAME AS DISPATCH TIME) 17:30 TOTAL HOURS OR TONS 9.2 CUSTOMER'S 3:30 10 m SIGNATURE MIN RATE PER HOUR OR TON $ 155 DRIVER'S Tr 1.0x155 426,00 SIGNATURE 155,00 "Altorhay's Food: In the event the parties horno become Involved in ligefon arising out of this contract, or the performance of breach thereof, the court in such fidpftion, or jord separate sult, shall award reasonable costsyexpenses and altomey's lees to the prevailing party. The court shall not be bound by any court too soledula, and may, in the interest of justice, award the full amount of costs, expenses and attomey's lacs inouned in good faith." All bils due and payable by the 10th of themonth. 2% per month charged on past due accounts. This is an annual percentage rate of 24%. Semi Bottoms, End Dumps and 10 wheelers am hourly unless olhonelse agreed upon by both parties in witing. THESE CHARGES INCLUDE (1) FEES TO PAY FOR REGULATION OF TRANSPORTATION COMPANIES BY THE STATE OF CALIFORNIA, AND (2) TAXES PAID TO CALIFORNIA CITIES INSTEAD OF EXCISE OF BUSINESS LICENSE TAXES THEY COULD OTHERWISE IMPOSE. NOTICE: VALDIVIA Trucking is a vendor not a subcontractx. WALDIVA. Trucking is not risponsible for loss of production or damagas TOTAL CHARGES $ 1581.00 ALL FREIGHT BILLS TO BE TURNED INTO VALDIVIA TRUCKING WITHIN 2 DAYS OF WORK OR YOUR PAYMENT MAY BE DELAYED. VALDIVIA COPY
+{
+      "Source File": "source_file1.pdf",
+      "Page": 3,
+      "Ticket Number": "100590",
+      "Company": "Valdivia Trucking",
+      "Job Number": "1435486",
+      "Cost Code": "N/A",
+      "Date": "01/14/2025",
+      "Material": "AC/Dyke Mix",
+      "Quantity": "9.2",
+      "Unit": "Hours",
+      "Rate": "$155.00",
+      "Surcharge Hourly": "N/A",
+      "Start Time": "7:30 AM",
+      "End Time": "4:40 PM",
+      "Hours": "9.16",
+      "Truck Number": "RV12",
+      "Truck Type": "N/A",
+      "Amount Due": "$1581.00",
+      "Other": "Point of Origin: Hwy 175 Granite Hot Plant, Destination: Hwy 101 - Willits"
+    },
+# Notes
+If any information is not found, put "N/A" as the value of the attribute.
+If any page has multiple cost codes, then these should be that many JSON objects, so for example, it has 2 cost codes, then it would have two json objects, the hours should associate with those cost codes as well and if there is more than one material in Material, move that along to the next copy
+# Document Input
+
+<Note>
+    File Name 
+ Document input 
+
+  Document 
+</Note>
+
+

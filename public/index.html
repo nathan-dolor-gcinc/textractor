@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TexTractor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__brand">
+        <div class="header__hex">🚛</div>
+        <span class="header__name">TexTractor</span>
+      </div>
+      <div class="header__status">
+        <span class="status-dot"></span>
+        <span class="status-label">AI Foundry</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chat -->
+  <main class="chat">
+    <div class="chat__scroller" id="chat-scroller">
+      <div class="chat__inner">
+
+        <!-- Welcome screen -->
+        <div class="welcome" id="welcome">
+          <div class="welcome__icon">🚛</div>
+          <h1 class="welcome__title">TexTractor</h1>
+          <p class="welcome__sub">Upload truck tickets and I'll extract every field — instantly.</p>
+          <div class="welcome__pills">
+            <button class="pill" data-prompt="Extract all fields from this ticket.">Extract all fields</button>
+            <button class="pill" data-prompt="Check for any weight discrepancies.">Check weight discrepancies</button>
+            <button class="pill" data-prompt="Summarize the tickets I uploaded.">Summarize tickets</button>
+            <button class="pill" data-prompt="Export the ticket data as JSON.">Export as JSON</button>
+          </div>
+        </div>
+
+        <!-- Messages injected here -->
+        <div class="messages" id="messages"></div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Input area -->
+  <footer class="input-area">
+    <div class="input-area__inner">
+
+      <!-- Attached file chips shown above textarea -->
+      <div class="attach-row" id="attach-row"></div>
+
+      <div class="input-bar">
+        <!-- Attach button -->
+        <button class="input-bar__attach" id="attach-btn" title="Attach ticket file">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </button>
+        <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg" style="display:none" />
+
+        <textarea
+          id="chat-input"
+          class="input-bar__textarea"
+          placeholder="Message TexTractor…"
+          rows="1"
+        ></textarea>
+
+        <button class="input-bar__send" id="send-btn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="input-area__hint">Supports PNG, JPG and PDF · Powered by Azure AI Foundry</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
